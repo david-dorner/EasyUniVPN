@@ -347,7 +347,16 @@ directory - the test suite uses this to isolate every test run.
   run level HIGHEST, disabled) while the installer still holds admin rights.
   Toggling it later (`autostart on/off`) then never needs a UAC prompt. The
   task runs the launcher with `--autostart-only`, which exits silently when
-  setup hasn't completed.
+  setup hasn't completed. Registration goes through `Register-ScheduledTask`
+  (PowerShell), not the flat `schtasks.exe` command line, because two
+  settings that matter for logon-triggered reliability aren't reachable from
+  `schtasks.exe`: a start delay (fires before the login session's token and
+  profile are always ready otherwise) and clearing the AC-power-only
+  restriction (`schtasks.exe` always creates AC-only, silently skipping the
+  task on battery-powered logons). `ensure_task_registered()` runs on every
+  bootstrap (fresh install and repair alike) and detects + re-registers a
+  task from before this fix, preserving its enabled/disabled state - see
+  `common/startup.py`.
 - **Uninstall** - kills all processes, runs `EasyUniVPNCli.exe reset`
   (removes credentials + profile + config), deletes the Scheduled Task, and
   removes `{app}` including the untracked `runtime\python`.

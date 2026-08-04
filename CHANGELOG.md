@@ -4,6 +4,19 @@ All notable changes to EasyUniVPN are documented here. The version number of
 the latest entry must match the `VERSION` file - the release workflow reads
 both to build and publish a GitHub release automatically.
 
+## 1.1.1 - 2026-07-30
+
+Reliability fix for "Start EasyUniVPN with Windows".
+
+- The autostart task now starts reliably at every logon. Two settings in how
+  the task was registered made it silently skip some logons: no start delay
+  (the trigger fired before the login session was always fully ready) and an
+  AC-power-only restriction schtasks.exe cannot turn off (skipped entirely
+  when logging in on battery power on a laptop)
+- Existing installs are repaired automatically the next time the installer
+  runs (a plain repair install is enough - no need to redo setup); the fix
+  preserves whether autostart was on or off
+
 ## 1.1.0 - 2026-07-18
 
 TU Graz one-time codes, configurable quick-paste shortcuts, VPN conflict
