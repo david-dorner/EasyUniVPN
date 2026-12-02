@@ -54,13 +54,15 @@ class AppConfig:
     kfu_hotkey: str = ""
     tu_hotkey: str = ""
     # otpauth parameters per university. The defaults match what each
-    # university issues; setup overrides them when the user pastes a full
-    # otpauth:// URI with different values.
+    # university currently issues and apply when only a bare secret is
+    # entered; setup stores the URI's values when the user pastes a full
+    # otpauth:// link. TU Graz switched from SHA-256/60 s to SHA-1/30 s for
+    # new tokens - older SHA-256 tokens keep working via their link.
     kfu_totp_algorithm: str = "sha1"
     kfu_totp_period: int = 30
     kfu_totp_digits: int = 6
-    tu_totp_algorithm: str = "sha256"
-    tu_totp_period: int = 60
+    tu_totp_algorithm: str = "sha1"
+    tu_totp_period: int = 30
     tu_totp_digits: int = 6
     config_version: int = CONFIG_VERSION
 

@@ -256,8 +256,8 @@ internal static class TraySettings
 ///
 /// KfuMode is "vpn", "totp", or "none"; TU Graz is always codes-only.
 /// Hotkeys are canonical specs like "ctrl+alt+v", "" = disabled. The TOTP
-/// parameters default to what each university issues (KFU: SHA-1/30 s,
-/// TU: SHA-256/60 s).
+/// parameters default to what each university currently issues (SHA-1/30 s
+/// for both; older TU Graz tokens are SHA-256/60 s, stored explicitly).
 /// </summary>
 internal record AppConfig(
     string Email, bool SetupComplete, bool StartWithWindows,
@@ -294,14 +294,14 @@ internal record AppConfig(
                 KfuTotpAlgorithm: ExtractStringOr(json, "kfu_totp_algorithm", "sha1"),
                 KfuTotpPeriod:    ExtractInt(json, "kfu_totp_period", 30),
                 KfuTotpDigits:    ExtractInt(json, "kfu_totp_digits", 6),
-                TuTotpAlgorithm:  ExtractStringOr(json, "tu_totp_algorithm", "sha256"),
-                TuTotpPeriod:     ExtractInt(json, "tu_totp_period", 60),
+                TuTotpAlgorithm:  ExtractStringOr(json, "tu_totp_algorithm", "sha1"),
+                TuTotpPeriod:     ExtractInt(json, "tu_totp_period", 30),
                 TuTotpDigits:     ExtractInt(json, "tu_totp_digits", 6));
         }
         catch
         {
             return new AppConfig("", false, false, "none", false, "", "",
-                                 "sha1", 30, 6, "sha256", 60, 6);
+                                 "sha1", 30, 6, "sha1", 30, 6);
         }
     }
 

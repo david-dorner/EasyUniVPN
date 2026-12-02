@@ -76,7 +76,7 @@ When you set up two-factor authentication for your university account, you
 scanned a **QR code** with an authenticator app (Google Authenticator,
 Studo, Aegis, …). That QR code contains a short text called the **secret**.
 It's the seed your app uses to generate a fresh code every 30 seconds (60
-for TU Graz). The secret itself **never changes**. If EasyUniVPN knows it,
+for older TU Graz tokens). The secret itself **never changes**. If EasyUniVPN knows it,
 it can generate the same codes as your phone and log you in automatically.
 
 Decoded, the University of Graz (uniLOGIN) QR code looks like this:
@@ -88,8 +88,13 @@ otpauth://totp/uniLOGIN%3Aname.surname%40edu.uni-graz.at?secret=XXXXXXXXXXXXXXXX
 and the TU Graz one like this:
 
 ```
-otpauth://totp/ZID%20TU%20Graz%3ATOTPXXXXXXXX%20...?secret=XXXXXXXXXXXXXXXX&algorithm=sha256&period=60&digits=6&issuer=ZID%20TU%20Graz
+otpauth://totp/ZID%20TU%20Graz%3ATOTPXXXXXXXX%20...?secret=XXXXXXXXXXXXXXXX&algorithm=sha1&period=30&digits=6&issuer=ZID%20TU%20Graz
 ```
+
+Older TU Graz tokens use `algorithm=sha256&period=60` instead. Both kinds
+work. If you have an older one, paste the **whole link** so EasyUniVPN picks
+up those settings. A bare secret is treated as a current (SHA-1, 30-second)
+token.
 
 You can paste the **whole `otpauth://...` text** into EasyUniVPN's setup -
 it picks out everything it needs. Or paste just the part after `secret=`

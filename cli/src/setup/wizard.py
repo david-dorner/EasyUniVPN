@@ -81,7 +81,12 @@ def _prompt_choice(prompt: str, options: list[tuple[str, str]], default: str | N
         print("  Invalid choice.")
 
 
-def _totp_defaults(university: str, cfg: AppConfig) -> tuple[str, int, int]:
+def _totp_defaults(university: str) -> tuple[str, int, int]:
+    """The parameters a bare secret is assumed to use: what the university
+    currently issues. Deliberately not the saved config - a new secret
+    replaces the old token, which may have used different parameters (e.g.
+    an older SHA-256/60 s TU Graz token)."""
+    cfg = AppConfig()
     if university == "kfu":
         return cfg.kfu_totp_algorithm, cfg.kfu_totp_period, cfg.kfu_totp_digits
     return cfg.tu_totp_algorithm, cfg.tu_totp_period, cfg.tu_totp_digits
@@ -91,7 +96,10 @@ def _prompt_totp_secret(university: str) -> tuple[str, str, int, int]:
     """Ask for a TOTP secret - either the bare base32 string or a full
     otpauth:// link. Returns (secret, algorithm, period, digits)."""
     label = _UNI_LABELS[university]
-    defaults = _totp_defaults(university, load_app_config())
+    defaults = _totp_defaults(university)
+    if university == "tu":
+        print("  Tip: paste the full otpauth:// link if you have it. Older TU Graz tokens")
+        print("  use different settings (SHA-256, 60 s) that a bare secret can't reveal.")
     while True:
         raw = input(f"{label} TOTP secret (or full otpauth:// link): ").strip()
         parsed = totp_store.parse_totp_input(raw, *defaults)
@@ -580,7 +588,7 @@ def run_change_totp(
 def _change_totp_only(university: str, new_totp: str | None) -> int:
     """TOTP change for code-only setups - no SSO validation possible or needed."""
     if new_totp is not None:
-        defaults = _totp_defaults(university, load_app_config())
+        defaults = _totp_defaults(university)
         parsed = totp_store.parse_totp_input(new_totp, *defaults)
         if parsed is None:
             logger.error("Invalid TOTP secret or otpauth:// link.")

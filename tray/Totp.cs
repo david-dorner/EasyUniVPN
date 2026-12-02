@@ -5,10 +5,10 @@ namespace EasyUniVPN;
 /// <summary>
 /// RFC 6238 Time-based One-Time Password (TOTP) implementation.
 ///
-/// Parameterized by algorithm, period, and digit count because the supported
-/// universities differ: University of Graz issues SHA-1 secrets with a
-/// 30-second period, TU Graz (privacyIDEA) issues SHA-256 secrets with a
-/// 60-second period. The parameters come from config.json per university.
+/// Parameterized by algorithm, period, and digit count because tokens differ:
+/// University of Graz issues SHA-1/30 s, TU Graz (privacyIDEA) issued
+/// SHA-256/60 s tokens before switching to SHA-1/30 s, and both are in use.
+/// The parameters come from config.json per university.
 /// </summary>
 internal static class Totp
 {

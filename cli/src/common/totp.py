@@ -1,10 +1,11 @@
 """TOTP helpers shared by every university profile.
 
-The two supported universities use different otpauth parameters:
-University of Graz (KFU) issues SHA-1 secrets with a 30-second period, TU
-Graz (privacyIDEA) issues SHA-256 secrets with a 60-second period. Everything
-here is therefore parameterized by (algorithm, period, digits) instead of
-assuming the RFC defaults, and setup accepts either a bare base32 secret or a
+otpauth parameters differ between universities and even between tokens:
+University of Graz (KFU) issues SHA-1 secrets with a 30-second period. TU
+Graz (privacyIDEA) used to issue SHA-256 secrets with a 60-second period and
+now issues SHA-1/30 s, and both kinds are in use. Everything here is
+therefore parameterized by (algorithm, period, digits), and setup accepts
+either a bare base32 secret (the university's current defaults apply) or a
 full ``otpauth://`` URI (from which the parameters are read directly).
 
 Secrets are stored in Windows Credential Manager via keyring:

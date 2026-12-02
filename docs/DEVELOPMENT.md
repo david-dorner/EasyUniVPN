@@ -19,9 +19,9 @@ Beyond the VPN, EasyUniVPN manages one-time codes (TOTP) for up to two
 universities: University of Graz ("kfu" throughout the code; full VPN or
 codes-only) and TU Graz ("tu"; always codes-only - TU services need no VPN).
 Each configured university gets a tray "Copy OTP" entry and an optional
-global quick-paste shortcut. The two universities use different otpauth
-parameters (KFU: SHA-1/30 s, TU: SHA-256/60 s), so every TOTP path is
-parameterized by (algorithm, period, digits) - see `common/totp.py` and
+global quick-paste shortcut. otpauth parameters vary by token (KFU: SHA-1/30 s;
+TU: SHA-1/30 s for new tokens, SHA-256/60 s for older ones), so every TOTP
+path is parameterized by (algorithm, period, digits) - see `common/totp.py` and
 `tray/Totp.cs`. Codes-only setups (no VPN) run the tray unelevated: both the
 Rust launcher and the C# admin safety net skip elevation unless
 `kfu_mode == "vpn"`.

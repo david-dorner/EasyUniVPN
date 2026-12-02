@@ -4,6 +4,21 @@ All notable changes to EasyUniVPN are documented here. The version number of
 the latest entry must match the `VERSION` file - the release workflow reads
 both to build and publish a GitHub release automatically.
 
+## 1.1.2 - 2026-12-02
+
+Support for both kinds of TU Graz one-time code tokens.
+
+- TU Graz now issues SHA-1 tokens with a 30-second period; older tokens use
+  SHA-256 with a 60-second period. Both work: pasting the full otpauth://
+  link picks up the right settings automatically
+- A bare TU Graz secret is now treated as a current (SHA-1, 30-second) token
+  instead of the old SHA-256/60-second format, which produced wrong codes
+  for newly enrolled tokens
+- Entering a new secret no longer inherits the previous token's settings
+  from the saved configuration; setup also suggests pasting the full link
+  for TU Graz, since a bare secret cannot reveal an older token's settings
+- Existing setups keep their saved settings and are unaffected
+
 ## 1.1.1 - 2026-07-30
 
 Reliability fix for "Start EasyUniVPN with Windows".
